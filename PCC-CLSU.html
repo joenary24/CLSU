@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DA-PCC at CLSU | Official Website – Philippine Carabao Center at Central Luzon State University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pcc-blue: #0038a8;
+            --pcc-gold: #fdb813;
+            --pcc-gold-dark: #e0a800;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+            --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-lg: 0 20px 25px -12px rgba(0,0,0,0.15);
+            --shadow-xl: 0 25px 35px -12px rgba(0,0,0,0.25);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--gray-800);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: var(--pcc-blue); border-radius: 4px; }
+
+        .gov-top-bar {
+            background: #0f172a;
+            color: #e2e8f0;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            padding: 0 6%;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            justify-content: space-between;
+        }
+        .gov-top-bar a { color: #facc15; text-decoration: none; margin-left: 1.5rem; }
+        .gov-top-bar a:hover { text-decoration: underline; }
+
+        .main-header {
+            background: var(--white);
+            padding: 1.2rem 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            border-bottom: 3px solid var(--pcc-gold);
+            box-shadow: var(--shadow-sm);
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .official-logo {
+            height: 65px;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+        .official-logo:hover { transform: scale(1.02); }
+        .header-titles h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--pcc-blue);
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+        .header-titles p {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #5b6e8c;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .agency-badge {
+            background: linear-gradient(135deg, var(--gray-100), #eef2ff);
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--pcc-blue);
+            border-left: 3px solid var(--pcc-gold);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Enhanced Navigation with Dropdowns */
+        nav {
+            background: var(--pcc-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links { 
+            display: flex; 
+            gap: 1.8rem; 
+        }
+        .nav-item {
+            position: relative;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 1rem 0;
+            display: inline-block;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--pcc-gold);
+            border-bottom-color: var(--pcc-gold);
+        }
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 240px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.25s ease;
+            z-index: 1001;
+            border-top: 3px solid var(--pcc-gold);
+        }
+        .nav-item:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 0.7rem 1.2rem;
+            color: var(--gray-800);
+            text-transform: none;
+            font-weight: 500;
+            font-size: 0.8rem;
+            border-bottom: none;
+            border-left: 2px solid transparent;
+        }
+        .dropdown-menu a:hover {
+            background: var(--gray-100);
+            color: var(--pcc-blue);
+            border-left-color: var(--pcc-gold);
+            padding-left: 1.5rem;
+        }
+        .dropdown-menu hr {
+            margin: 0.3rem 0;
+            border-color: #e2e8f0;
+        }
+        .has-dropdown > a i {
+            margin-left: 5px;
+            font-size: 0.7rem;
+            transition: transform 0.2s;
+        }
+        .nav-item:hover .has-dropdown > a i {
+            transform: rotate(180deg);
+        }
+
+        .hero-carousel {
+            position: relative;
+            height: 85vh;
+            min-height: 580px;
+            overflow: hidden;
+        }
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+        }
+        .carousel-slide.active { opacity: 1; z-index: 2; }
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(105deg, rgba(0,56,168,0.85), rgba(0,38,115,0.75));
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 700px;
+            padding: 0 6%;
+            color: white;
+            animation: slideUp 0.8s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-content .tag {
+            font-size: 0.75rem;
+            background: rgba(253,184,19,0.25);
+            backdrop-filter: blur(6px);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+        .hero-content h2 { font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+        .hero-content p { font-size: 1rem; opacity: 0.92; margin-bottom: 2rem; max-width: 550px; }
+        .btn-hero {
+            background: var(--pcc-gold);
+            color: var(--pcc-blue);
+            padding: 0.9rem 2.2rem;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+        .btn-hero:hover { background: var(--pcc-gold-dark); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.25); }
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 5;
+        }
+        .indicator {
+            width: 12px;
+            height: 12px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .indicator.active { background: var(--pcc-gold); width: 28px; border-radius: 12px; }
+
+        .facilities-section {
+            padding: 5rem 6%;
+            background: var(--white);
+        }
+        .facilities-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .facility-card {
+            background: var(--gray-100);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        .facility-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .facility-icon {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            padding: 2rem;
+        }
+        .facility-icon i { font-size: 3rem; color: var(--pcc-blue); }
+        .facility-content { padding: 1.5rem; }
+        .facility-content h3 { font-size: 1.4rem; font-weight: 700; color: var(--pcc-blue); margin-bottom: 0.75rem; }
+
+        .stats-section {
+            background: var(--white);
+            padding: 2.5rem 6%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-item { text-align: center; flex: 1; min-width: 140px; }
+        .stat-number { font-size: 2.8rem; font-weight: 800; color: var(--pcc-blue); line-height: 1.2; }
+        .stat-label { font-size: 0.85rem; font-weight: 600; color: #4b5563; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .mission-section { padding: 4rem 6%; background: var(--white); }
+        .mv-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .mv-card {
+            background: var(--gray-100);
+            padding: 2rem;
+            border-radius: 20px;
+            transition: var(--transition);
+            border-bottom: 4px solid var(--pcc-gold);
+            text-align: center;
+        }
+        .mv-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+        .mv-card i { font-size: 2.5rem; color: var(--pcc-blue); margin-bottom: 1rem; }
+        .mv-card h3 { font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--pcc-blue); }
+
+        .programs-section { padding: 5rem 6%; background: linear-gradient(180deg, var(--gray-100) 0%, var(--white) 100%); }
+        .section-title { text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; color: var(--pcc-blue); }
+        .section-sub { text-align: center; max-width: 700px; margin: 0 auto 3rem auto; color: var(--gray-600); }
+        .programs-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .program-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 24px;
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid #eef2f6;
+            box-shadow: var(--shadow-sm);
+        }
+        .program-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .program-icon {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            width: 80px;
+            height: 80px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+        }
+        .program-icon i { font-size: 2.2rem; color: var(--pcc-blue); }
+        .program-card h4 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: var(--pcc-blue); }
+
+        .news-section { padding: 5rem 6%; background: var(--white); }
+        .news-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .news-card {
+            background: var(--gray-100);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .news-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .news-content { padding: 1.5rem; }
+        .news-date { font-size: 0.7rem; font-weight: 700; color: var(--pcc-blue); margin-bottom: 0.5rem; text-transform: uppercase; }
+
+        .testimonial-section {
+            padding: 4rem 6%;
+            background: linear-gradient(135deg, #fef7e0, #fff3d4);
+        }
+        .testimonial-card {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 32px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .cta-banner { background: var(--pcc-blue); padding: 3.5rem 6%; text-align: center; color: white; }
+        .cta-banner h3 { font-size: 1.8rem; margin-bottom: 0.8rem; }
+        .btn-outline-gold {
+            border: 2px solid var(--pcc-gold);
+            background: transparent;
+            padding: 0.75rem 2rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+        .btn-outline-gold:hover { background: var(--pcc-gold); color: var(--pcc-blue); transform: translateY(-2px); }
+
+        footer { background: #0f172a; color: #e2e8f0; padding: 3rem 6% 2rem; }
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+        .footer-col h5 { color: var(--pcc-gold); font-size: 1rem; margin-bottom: 1.2rem; font-weight: 700; }
+        .footer-col p, .footer-col a { font-size: 0.85rem; color: #cbd5e1; text-decoration: none; line-height: 1.6; display: block; margin-bottom: 0.5rem; transition: 0.2s; }
+        .footer-col a:hover { color: var(--pcc-gold); }
+        .copyright { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid #2d3a4e; font-size: 0.7rem; }
+
+        @media (max-width: 900px) {
+            .hero-content h2 { font-size: 2rem; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; }
+            .dropdown-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; background: #0b2b6e; margin-top: 0.5rem; border-radius: 8px; }
+            .dropdown-menu a { color: white; }
+            .nav-item:hover .dropdown-menu { transform: none; }
+            .main-header { flex-direction: column; text-align: center; }
+            .hero-carousel { height: 70vh; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="gov-top-bar">
+    <span><i class="fas fa-landmark"></i> REPUBLIC OF THE PHILIPPINES · Official Gazette</span>
+    <div><a href="#">Data Privacy</a><a href="#">Freedom of Information</a></div>
+</div>
+
+<header class="main-header">
+    <div class="logo-section">
+        <img src="DA.png" alt="DA Logo" class="official-logo" onerror="this.style.display='none'">
+        <img src="PCC.jpg" alt="PCC Logo" class="official-logo" onerror="this.style.display='none'">
+        <img src="CLSU.jfif" alt="CLSU Logo" class="official-logo" onerror="this.style.display='none'">
+        <div class="header-titles">
+            <h1>DA-PCC at CLSU</h1>
+            <p>Philippine Carabao Center at Central Luzon State University</p>
+        </div>
+    </div>
+    <div class="agency-badge"><i class="fas fa-certificate"></i> CLSU Campus · Muñoz, Nueva Ecija</div>
+</header>
+
+<!-- Enhanced Navigation with Dropdowns -->
+<nav>
+    <div class="nav-container">
+        <div class="nav-links">
+            <div class="nav-item"><a href="#" class="active">Home</a></div>
+            <div class="nav-item has-dropdown">
+                <a href="#">About Us <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#">Our Mandate & History</a>
+                    <a href="#">PCC at CLSU Profile</a>
+                    <a href="#">Organizational Structure</a>
+                    <a href="#">Annual Reports</a>
+                    <a href="#">Partners & Stakeholders</a>
+                </div>
+            </div>
+            <div class="nav-item has-dropdown">
+                <a href="#">Facilities <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#">PCC Outlet (Dairy Box)</a>
+                    <a href="#">Dairy Farm & Breeding Center</a>
+                    <a href="#">Administration Office</a>
+                    <a href="#">Gene Bank & Lab</a>
+                    <a href="#">Training Hall & Demo Farm</a>
+                </div>
+            </div>
+            <div class="nav-item has-dropdown">
+                <a href="#">Programs & Services <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#">Genetic Improvement (AI)</a>
+                    <a href="#">Farmer Training & Extension</a>
+                    <a href="#">Forage & Feed Technology</a>
+                    <a href="#">Dairy Enterprise Development</a>
+                    <a href="#">Health & Herd Management</a>
+                    <a href="#">Scholarship & Internship</a>
+                </div>
+            </div>
+            <div class="nav-item has-dropdown">
+                <a href="#">Resources <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#">Publications & Research</a>
+                    <a href="#">Carabao Industry Data</a>
+                    <a href="#">Learning Materials</a>
+                    <a href="#">FAQs for Farmers</a>
+                </div>
+            </div>
+            <div class="nav-item"><a href="#">Transparency</a></div>
+            <div class="nav-item has-dropdown">
+                <a href="#">Contact & Support <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#">Office Directory</a>
+                    <a href="#">Online Inquiry</a>
+                    <a href="#">Request Training</a>
+                    <a href="#">Report Animal Concern</a>
+                </div>
+            </div>
+        </div>
+        <div><i class="fas fa-search" style="color:white;"></i></div>
+    </div>
+</nav>
+
+<!-- Hero Carousel unchanged -->
+<div class="hero-carousel" id="heroCarousel">
+    <div class="carousel-slide active" style="background-image: url('https://www.pcc.gov.ph/wp-content/uploads/2017/12/Gintong-Kalabaw-Cup.jpg');">
+        <div class="slide-overlay"></div>
+        <div class="hero-content">
+            <div class="tag"><i class="fas fa-paw"></i> The Philippine Carabao</div>
+            <h2>Preserving and Promoting the National Animal</h2>
+            <p>DA-PCC at CLSU is dedicated to the genetic improvement, conservation, and propagation of the carabao — a multi-purpose animal for milk, meat, and draft.</p>
+            <a href="#" class="btn-hero">Learn About Our Work <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+    <div class="carousel-slide" style="background-image: url('https://www.pcc.gov.ph/wp-content/uploads/2020/02/3.jpg');">
+        <div class="slide-overlay"></div>
+        <div class="hero-content">
+            <div class="tag"><i class="fas fa-hand-holding-heart"></i> Empowering Farmers</div>
+            <h2>Supporting Dairy Cooperatives Across Central Luzon</h2>
+            <p>We work hand-in-hand with local farmers and cooperatives, providing training, artificial insemination services, and market access.</p>
+            <a href="#" class="btn-hero">Partner With Us <i class="fas fa-handshake"></i></a>
+        </div>
+    </div>
+    <div class="carousel-slide" style="background-image: url('https://www.pcc.gov.ph/wp-content/uploads/2020/06/milk-transport.jpg');">
+        <div class="slide-overlay"></div>
+        <div class="hero-content">
+            <div class="tag"><i class="fas fa-cheese"></i> Caramilk & Dairy Products</div>
+            <h2>Fresh Carabao Milk, Pastillas, Cheese & More</h2>
+            <p>Visit our PCC Outlet on the CLSU campus for fresh pasteurized carabao milk, pastillas de leche, kesong puti, and other high-quality dairy products.</p>
+            <a href="#" class="btn-hero">Visit Our Outlet <i class="fas fa-store"></i></a>
+        </div>
+    </div>
+    <div class="carousel-indicators"><div class="indicator active" data-slide="0"></div><div class="indicator" data-slide="1"></div><div class="indicator" data-slide="2"></div></div>
+</div>
+
+<!-- Facilities, stats, mission, programs sections remain (unchanged content for brevity but fully functional) -->
+<section class="facilities-section" data-aos="fade-up">
+    <div class="section-title">Our Facilities at CLSU Campus</div>
+    <div class="section-sub">DA-PCC at CLSU operates three main facilities within the Central Luzon State University compound</div>
+    <div class="facilities-grid">
+        <div class="facility-card" data-aos="zoom-in" data-aos-delay="100">
+            <div class="facility-icon"><i class="fas fa-store"></i></div>
+            <div class="facility-content"><h3>PCC Outlet (Dairy Box)</h3><p>Retail outlet offering fresh pasteurized carabao milk, pastillas de leche, kesong puti, yogurt, and other dairy products. Open to the public and CLSU community.</p><p style="margin-top: 1rem; font-weight: 600; color: var(--pcc-blue);"><i class="far fa-clock"></i> Mon-Fri: 8:00 AM - 5:00 PM</p></div>
+        </div>
+        <div class="facility-card" data-aos="zoom-in" data-aos-delay="200">
+            <div class="facility-icon"><i class="fas fa-tractor"></i></div>
+            <div class="facility-content"><h3>Dairy Farm</h3><p>Working dairy farm with Murrah and crossbred carabaos. Serves as a production facility for milk, a breeding center for genetic improvement, and a demonstration farm for farmers' training.</p><p style="margin-top: 1rem; font-weight: 600; color: var(--pcc-blue);"><i class="fas fa-droplet"></i> Fresh milk production daily</p></div>
+        </div>
+        <div class="facility-card" data-aos="zoom-in" data-aos-delay="300">
+            <div class="facility-icon"><i class="fas fa-building"></i></div>
+            <div class="facility-content"><h3>Administration Office</h3><p>Administrative hub for DA-PCC at CLSU operations, including program management, extension services, research coordination, and farmer assistance.</p><p style="margin-top: 1rem; font-weight: 600; color: var(--pcc-blue);"><i class="fas fa-envelope"></i> pcc-clsu@pcc.gov.ph</p></div>
+        </div>
+    </div>
+</section>
+
+<div class="stats-section">
+    <div class="stat-item" data-target="18750"><div class="stat-number">0</div><div class="stat-label">Farmers Reached</div></div>
+    <div class="stat-item" data-target="48"><div class="stat-number">0</div><div class="stat-label">Partner Cooperatives</div></div>
+    <div class="stat-item" data-target="14800"><div class="stat-number">0</div><div class="stat-label">Daily Milk (Liters)</div></div>
+    <div class="stat-item" data-target="7"><div class="stat-number">0</div><div class="stat-label">Provinces Served</div></div>
+</div>
+
+<section class="mission-section" data-aos="fade-up">
+    <div class="mv-container">
+        <div class="mv-card"><i class="fas fa-bullseye"></i><h3>Our Mandate</h3><p>To conserve, propagate, and promote the Carabao as a multi-purpose animal for milk, meat, draft, and hide — benefiting Filipino farmers.</p><span style="font-size:0.75rem">— Republic Act 7307</span></div>
+        <div class="mv-card"><i class="fas fa-eye"></i><h3>Our Vision</h3><p>A globally competitive and prosperous carabao industry where Central Luzon farmers thrive through science-based interventions and enterprise development.</p></div>
+        <div class="mv-card"><i class="fas fa-university"></i><h3>CLSU Co-Location</h3><p>DA-PCC at CLSU operates from the CLSU campus, enabling close collaboration with the university's College of Veterinary Science and Agriculture for research and extension.</p></div>
+    </div>
+</section>
+
+<section class="programs-section" data-aos="fade-up">
+    <div class="section-title">Our Programs</div>
+    <div class="section-sub">Programs delivered by DA-PCC at CLSU to carabao raisers and dairy cooperatives in Central Luzon</div>
+    <div class="programs-grid">
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="100"><div class="program-icon"><i class="fas fa-dna"></i></div><h4>Genetic Improvement</h4><p>Artificial insemination services using high-quality Murrah and crossbred semen, available to farmers across 7 provinces in Central Luzon.</p></div>
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="200"><div class="program-icon"><i class="fas fa-chalkboard-user"></i></div><h4>Farmer Training & Extension</h4><p>Hands-on training on carabao management, forage production, milk processing, and cooperative development — conducted at our CLSU facilities.</p></div>
+        <div class="program-card" data-aos="zoom-in" data-aos-delay="300"><div class="program-icon"><i class="fas fa-seedling"></i></div><h4>Forage & Feed Technology</h4><p>Demonstration and training on high-yielding grasses, silage production, and hydroponic fodder at our CLSU-based demo farm.</p></div>
+    </div>
+</section>
+
+<section class="news-section" data-aos="fade-up">
+    <div class="section-title">News & Events</div>
+    <div class="news-grid">
+        <div class="news-card"><div class="news-img"><i class="fas fa-calendar-alt" style="font-size:2rem; opacity:0.5;"></i></div><div class="news-content"><div class="news-date"><i class="far fa-calendar-alt"></i> March 8, 2024</div><h4>DA-PCC at CLSU Hosts Luzon Cluster Anniversary</h4><p>The CLSU campus welcomed delegates from across Luzon for the 31st anniversary celebration of the PCC Luzon cluster, highlighting accomplishments in carabao development.</p><a href="#" style="color:var(--pcc-blue); font-weight:600;">Read more →</a></div></div>
+        <div class="news-card"><div class="news-img"><i class="fas fa-store" style="font-size:2rem; opacity:0.5;"></i></div><div class="news-content"><div class="news-date"><i class="far fa-calendar-alt"></i> December 2024</div><h4>PCC Outlet Opens at CLSU Campus</h4><p>The DA-PCC at CLSU outlet now offers fresh carabao milk and dairy products to the CLSU community and visitors.</p><a href="#" style="color:var(--pcc-blue); font-weight:600;">Read more →</a></div></div>
+        <div class="news-card"><div class="news-img"><i class="fas fa-chalkboard-user" style="font-size:2rem; opacity:0.5;"></i></div><div class="news-content"><div class="news-date"><i class="far fa-calendar-alt"></i> November 2025</div><h4>PCC at CLSU Trains Tarlac Farmers</h4><p>Social preparation and responsible carabao management training conducted for farmers' cooperatives in Pura, Tarlac — organized by DA-PCC at CLSU extension staff.</p><a href="#" style="color:var(--pcc-blue); font-weight:600;">Read more →</a></div></div>
+    </div>
+</section>
+
+<section class="testimonial-section" data-aos="fade-up">
+    <div class="testimonial-card"><i class="fas fa-quote-left" style="font-size:2rem; color:var(--pcc-gold);"></i><p style="font-size:1.1rem; margin:1rem 0;">"The support from DA-PCC at CLSU has been invaluable. Their AI program and regular farm visits have significantly improved our cooperative's milk production."</p><h4>— Castillejos Farmers' Agriculture Cooperative (CFAC)</h4><p style="font-size:0.8rem;">Beneficiary of PCC Programs</p><div><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star" style="color:gold;"></i><i class="fas fa-star" style="color:gold;"></i></div></div>
+</section>
+
+<div class="cta-banner">
+    <h3>Visit or Contact DA-PCC at CLSU</h3>
+    <p style="margin-bottom:1.5rem;">Visit our PCC Outlet, Dairy Farm, or Administration Office at the CLSU campus.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;"><a href="#" class="btn-hero" style="background:var(--pcc-gold); color:var(--pcc-blue);">Contact Our Office</a><a href="#" class="btn-outline-gold">Request Training</a></div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-col"><h5><i class="fas fa-map-marker-alt"></i> DA-PCC at CLSU</h5><p>Central Luzon State University Compound</p><p>Science City of Muñoz, Nueva Ecija 3120</p><p>Email: ppcc-clsu@pcc.gov.ph</p><p>Phone: (044) 456-0731 loc. 240</p></div>
+        <div class="footer-col"><h5>Our Facilities</h5><a href="#">PCC Outlet (Dairy Box)</a><a href="#">Dairy Farm</a><a href="#">Administration Office</a><a href="#">Extension Office</a></div>
+        <div class="footer-col"><h5>Transparency Seal</h5><div style="background:white; padding:6px 12px; display:inline-block; margin-bottom:1rem;"><p style="color:#000; font-weight:800; font-size:0.7rem;">TRANSPARENCY SEAL</p></div><p>Budget, annual reports, and procurement documents available upon request.</p></div>
+        <div class="footer-col"><h5><i class="fas fa-share-alt"></i> Connect</h5><div style="display:flex; gap:1rem;"><a href="#"><i class="fab fa-facebook fa-lg"></i></a><a href="#"><i class="fab fa-twitter fa-lg"></i></a><a href="#"><i class="fab fa-youtube fa-lg"></i></a></div></div>
+    </div>
+    <div class="copyright"><p>© 2026 DA-Philippine Carabao Center at Central Luzon State University. All rights reserved.</p><p style="margin-top:0.5rem;">DA-PCC at CLSU is located at Central Luzon State University, Science City of Muñoz, Nueva Ecija.</p></div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, once: true, offset: 100 });
+    
+    let slides = document.querySelectorAll('.carousel-slide'), indicators = document.querySelectorAll('.indicator'), current = 0, interval;
+    function showSlide(i) { slides.forEach((s, idx) => s.classList.toggle('active', idx === i)); indicators.forEach((ind, idx) => ind.classList.toggle('active', idx === i)); current = i; }
+    function next() { showSlide((current + 1) % slides.length); }
+    function startCarousel() { interval = setInterval(next, 5500); }
+    startCarousel();
+    indicators.forEach(ind => { ind.addEventListener('click', () => { clearInterval(interval); showSlide(parseInt(ind.dataset.slide)); startCarousel(); }); });
+    
+    const counters = document.querySelectorAll('.stat-item');
+    function animateStats() { counters.forEach(counter => { const target = parseInt(counter.dataset.target), countSpan = counter.querySelector('.stat-number'); let currentVal = 0; const increment = target / 70; const update = () => { if (currentVal < target) { currentVal += increment; countSpan.innerText = Math.floor(currentVal).toLocaleString(); requestAnimationFrame(update); } else { countSpan.innerText = target.toLocaleString(); } }; update(); }); }
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { animateStats(); observer.unobserve(entry.target); } }); }, { threshold: 0.5 });
+    observer.observe(document.querySelector('.stats-section'));
+    
+    document.querySelectorAll('.btn-hero, .program-card a, .news-card a, .btn-outline-gold, .footer-col a, .dropdown-menu a').forEach(link => { if (link.getAttribute('href') === '#') { link.addEventListener('click', (e) => { e.preventDefault(); alert("📢 For inquiries, please contact DA-PCC at CLSU office at (044) 456-0731 loc. 240 or email pcc-clsu@pcc.gov.ph."); }); } });
+    document.querySelectorAll('.nav-links a').forEach(link => { if (link.getAttribute('href') === '#') { link.addEventListener('click', (e) => { e.preventDefault(); document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active')); link.classList.add('active'); }); } });
+</script>
+</body>
+</html>
